@@ -1,4 +1,3 @@
-using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,7 +10,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float turnSpeed = 110f;
     [SerializeField] private float deceleration = 15f;
     private float moveSpeed = 5f;
-    private float gravity = -18f;
+    private float gravity = -0.025f;
 
     //rotation
     public Transform cameraTarget;
@@ -54,22 +53,6 @@ public class PlayerController : MonoBehaviour
     {
         CameraRotation();
     }
-
-    // void OCollisionEnter(GameObject other)
-    // {
-    //    if (other.CompareTag("Ground"))
-    //     {
-    //         isGrounded = true;
-    //     } 
-    // }
-
-    // void OCollisionExit(GameObject other)
-    // {
-    //    if (other.CompareTag("Ground"))
-    //     {
-    //         isGrounded = false;
-    //     } 
-    // }
 
     public void OnMove(InputAction.CallbackContext context)
     {
@@ -123,7 +106,7 @@ public class PlayerController : MonoBehaviour
         // rb.AddForce(moveVelocity * Time.deltaTime, ForceMode.Acceleration);
 
         Vector3 forwardVector = mainCamera.transform.forward;
-        forwardVector.y = 0;
+        //forwardVector.y = 0;
 
         Vector3 rightVector = mainCamera.transform.right;
         //rightVector.y = 0;
