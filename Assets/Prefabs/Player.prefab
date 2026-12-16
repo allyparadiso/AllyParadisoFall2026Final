@@ -172,6 +172,7 @@ MonoBehaviour:
   rollingFriction: 2.5
   turnSpeed: 110
   deceleration: 15
+  currentTrickState: 0
   cameraTarget: {fileID: 3031891251258228805}
   mainCamera: {fileID: 3290337547852672802}
   cameraPivot: {fileID: 3731576622667896135}
@@ -213,14 +214,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scoring
   _controller: {fileID: 3697022582245040506}
+  player: {fileID: 1415625612149341031}
   isGrounded: 1
   wasGrounded: 0
+  currentGrindPoints: 0
   rail: {fileID: 0}
   pointA: {x: 0, y: 0, z: 0}
   pointB: {x: 0, y: 0, z: 0}
   grindProgress: 0
-  grindSpeed: 0.5
-  grindCooldown: 2
+  grindSpeed: 4
+  grindCooldown: 1
   railWaypoints: []
 --- !u!1 &2045203125795177503
 GameObject:
@@ -557,14 +560,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5312871009861252430}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.09358697, y: -0, z: -0, w: 0.9956112}
-  m_LocalPosition: {x: 0, y: -0.494, z: 0.09600067}
+  m_LocalRotation: {x: 0.12593928, y: 0, z: 0, w: 0.99203795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.26342994, y: 0.26343006, z: 0.26342994}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7817779129433660375}
   m_Father: {fileID: 3031891251258228805}
-  m_LocalEulerAnglesHint: {x: 10.74, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 14.47, y: 0, z: 0}
 --- !u!1 &5384779682924198881
 GameObject:
   m_ObjectHideFlags: 0
@@ -1024,13 +1027,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8615261685957275425}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.08652027, y: 0.0000000062166285, z: -6.288906e-10, w: 0.9962501}
-  m_LocalPosition: {x: 0, y: 5.2750697, z: -16.374498}
+  m_LocalRotation: {x: -0.08652115, y: 0, z: 0, w: 0.9962501}
+  m_LocalPosition: {x: 2.2, y: 2.1, z: -11.23}
   m_LocalScale: {x: 3.7960749, y: 3.7960749, z: 3.7960749}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3731576622667896135}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -9.927, y: 0, z: 0}
 --- !u!20 &3290337547852672802
 Camera:
   m_ObjectHideFlags: 0
@@ -1141,7 +1144,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8615261685957275425}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
   m_Name: 

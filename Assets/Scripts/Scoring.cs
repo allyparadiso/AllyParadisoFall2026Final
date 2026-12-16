@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Scoring : MonoBehaviour
@@ -15,7 +14,6 @@ public class Scoring : MonoBehaviour
     private Vector3 lastUp;
     private float landingTolerance = 45f;
     public bool isGrounded;
-    public bool wasGrounded;
     private float airTime = 0;
     private float baseGrindScore = 100;
     private float baseAirScore = 50;
@@ -44,28 +42,27 @@ public class Scoring : MonoBehaviour
         uiManager = UIManager.Instance;
         isGrinding = false;
         isFlipping = false;
-        wasGrounded = _controller.isGrounded;
-        isGrounded = true;
+        isGrounded = _controller.isGrounded;
         lastForward = transform.forward;
         lastUp = transform.up;
     }
 
-    void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("Ground"))
-        {
-            isGrounded = true;
-        }
-    }
+    // void OnCollisionEnter(Collision collision)
+    // {
+    //     if (collision.gameObject.CompareTag("Ground"))
+    //     {
+    //         isGrounded = true;
+    //     }
+    // }
 
-    void OnCollisionExit(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("Ground"))
-        {
-            isGrounded = false;
-        }
+    // void OnCollisionExit(Collision collision)
+    // {
+    //     if (collision.gameObject.CompareTag("Ground"))
+    //     {
+    //         isGrounded = false;
+    //     }
 
-    }
+    // }
 
     void OnTriggerEnter(Collider other)
     {
@@ -73,7 +70,7 @@ public class Scoring : MonoBehaviour
 
         if (other.gameObject.CompareTag("Rail"))
         {
-            SetGrindState(GrindState.Beginning);
+            
             rail = other.transform;
 
             railWaypoints.Clear();
@@ -111,42 +108,59 @@ public class Scoring : MonoBehaviour
                 Vector3 startToEnd = pointB - pointA;
                 railLength = startToEnd.magnitude;
 
+                if (railLength <= 0.01f) return;
+
                 Vector3 startToPlayer = transform.position - pointA;
-                float distanceAlongRail = Vector3.Dot(startToPlayer, startToEnd.normalized);
+                float distanceAlongRail = Mathf.Clamp(Vector3.Dot(startToPlayer, startToEnd.normalized), 0f, railLength);
 
                 ToggleMovement(false);
                 distanceAlongRail = Mathf.Clamp(distanceAlongRail, 0f, railLength);
 
                 grindProgress = distanceAlongRail / railLength;
                 transform.position = Vector3.Lerp(pointA, pointB, grindProgress);
+
+                SetGrindState(GrindState.Beginning);
             }
             else
             {
                 Debug.LogWarning("rail needs at least 2 waypoints");
             }
-            nextGrindTime = Time.time + grindCooldown;
         }
     }
 
     void Update()
     {
-        if (!isGrinding) return;
-        bool isGrounded = _controller.isGrounded;
+        isGrounded = _controller.isGrounded;
 
-        if (wasGrounded && !isGrounded && !isGrinding)
+        if (currentGrindState == GrindState.Grind)
         {
-            SetFlipState(FlipState.Beginning);
+            grindProgress += (grindSpeed / railLength) * Time.deltaTime;
+            transform.position = Vector3.Lerp(pointA, pointB, grindProgress);
+            GrindScore();
+
+            if (grindProgress >= 1f)
+            {
+                SetGrindState(GrindState.End);
+            }
         }
 
-        if (grindProgress >= 1)
-        {
-            ToggleMovement(true);
-            SetGrindState(GrindState.End);
-        }
+        lastForward = transform.forward;
+        lastUp = transform.up;
 
-        if (currentGrindState == GrindState.None)
+        // if (wasGrounded && !isGrounded && !isGrinding)
+        // {
+        //     SetFlipState(FlipState.Beginning);
+        // }
+
+        // if (grindProgress >= 1)
+        // {
+        //     ToggleMovement(true);
+        //     SetGrindState(GrindState.End);
+        // }
+
+        if (currentGrindState != GrindState.None)
         {
-            player.currentTrickState = PlayerController.TrickState.Moving;
+            player.currentTrickState = PlayerController.TrickState.Grinding;
         }
     }
 
@@ -220,26 +234,37 @@ public class Scoring : MonoBehaviour
                 break;
 
             case GrindState.Grind:
-                grindProgress += (grindSpeed / railLength) * Time.deltaTime;
+                Debug.Log("Grinding");
+                // grindProgress += (grindSpeed / railLength) * Time.deltaTime;
+                // transform.position = Vector3.Lerp(pointA, pointB, grindProgress);
+                // if (grindProgress >= 1)
+                // {
+                //     currentGrindState = GrindState.End;
+                // }
 
-                transform.position = Vector3.Lerp(pointA, pointB, grindProgress);
-                if (grindProgress >= 1)
-                {
-                    currentGrindState = GrindState.End;
-                }
-
-                currentGrindPoints = 100f;
+                // currentGrindPoints = 100f;
                 isGrinding = true;
                 break;
 
             case GrindState.End:
                 Debug.Log("Ended grind");
                 isGrinding = false;
-                uiManager.AddScore(currentGrindPoints, "Grind");
+                nextGrindTime = Time.time + grindCooldown;
+                ToggleMovement(true);
+
+                if (uiManager != null)
+                {
+                    uiManager.AddScore(Mathf.RoundToInt(currentGrindPoints), "Grind");
+                    uiManager.ClearLiveTrick();
+                }
+                
                 railWaypoints.Clear();
-                uiManager.ClearLiveTrick();
                 currentGrindPoints = 0f;
-                currentGrindState = GrindState.None;
+                grindProgress = 0f;
+                SetGrindState(GrindState.None);
+                break;
+            case GrindState.None:
+                player.currentTrickState = PlayerController.TrickState.Moving;
                 break;
 
         }

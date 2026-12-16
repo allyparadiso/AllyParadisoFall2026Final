@@ -1541,7 +1541,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!199 &1119767643
 ParticleSystemRenderer:
   serializedVersion: 7
@@ -11823,7 +11823,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1586800141
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12190,17 +12190,6 @@ CharacterController:
   m_CorrespondingSourceObject: {fileID: 3697022582245040506, guid: 78ac8ac9d57bd45ca892fc19e1323ae9, type: 3}
   m_PrefabInstance: {fileID: 4933930966953311637}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1711875534 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1415625612149341031, guid: 78ac8ac9d57bd45ca892fc19e1323ae9, type: 3}
-  m_PrefabInstance: {fileID: 4933930966953311637}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 59c498fe6f57f4d438feea610b077f71, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!1 &1815606558
 GameObject:
   m_ObjectHideFlags: 0
@@ -17906,7 +17895,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3031891251258228805, guid: 78ac8ac9d57bd45ca892fc19e1323ae9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -37.4
+      value: -40.37
       objectReference: {fileID: 0}
     - target: {fileID: 3031891251258228805, guid: 78ac8ac9d57bd45ca892fc19e1323ae9, type: 3}
       propertyPath: m_LocalRotation.w
@@ -17935,14 +17924,6 @@ PrefabInstance:
     - target: {fileID: 3031891251258228805, guid: 78ac8ac9d57bd45ca892fc19e1323ae9, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5814891755722631308, guid: 78ac8ac9d57bd45ca892fc19e1323ae9, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 1711875534}
-    - target: {fileID: 5814891755722631308, guid: 78ac8ac9d57bd45ca892fc19e1323ae9, type: 3}
-      propertyPath: grindSpeed
-      value: 0.01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

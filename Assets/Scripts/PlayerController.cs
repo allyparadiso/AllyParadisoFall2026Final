@@ -20,18 +20,18 @@ public class PlayerController : MonoBehaviour
     public Transform cameraTarget;
     public Camera mainCamera;
     public Transform cameraPivot;
-    private float lookSensitivity = 0.1f;
-    private float topClamp = 85f;
-    private float bottomClamp = -85f;
+    // private float lookSensitivity = 0.1f;
+    // private float topClamp = 85f;
+    // private float bottomClamp = -85f;
 
     //inputs
     private CharacterController _controller;
     //private Rigidbody rb;
     private Vector2 _moveInput;
-    private Vector2 _lookInput;
+    // private Vector2 _lookInput;
 
     private float _currentSpeed;
-    private float _cinemachineTargetPitch;
+    // private float _cinemachineTargetPitch;
     private float _verticalVelocity;
     private bool isGrounded;
 
@@ -46,6 +46,7 @@ public class PlayerController : MonoBehaviour
         //isGrounded = true;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        currentTrickState = TrickState.Moving;
     }
 
     private void Update()
@@ -58,22 +59,26 @@ public class PlayerController : MonoBehaviour
 
     private void LateUpdate()
     {
-        CameraRotation();
+        // CameraRotation();
     }
 
     public void OnMove(InputAction.CallbackContext context)
     {
-        _moveInput = context.ReadValue<Vector2>();
+        if (currentTrickState == TrickState.Moving)
+        {
+            _moveInput = context.ReadValue<Vector2>();
+        }
+        
     }
 
-    public void OnLook(InputAction.CallbackContext context)
-    {
-        _lookInput = context.ReadValue<Vector2>();
-    }
+    // public void OnLook(InputAction.CallbackContext context)
+    // {
+    //     _lookInput = context.ReadValue<Vector2>();
+    // }
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (context.performed)
+        if (context.performed && _controller.isGrounded)
         {
             _verticalVelocity = Mathf.Sqrt(jumpForce * -2f * gravity);
         }
@@ -115,7 +120,7 @@ public class PlayerController : MonoBehaviour
             transform.Rotate(0f, turnAmount, 0f);
         }
 
-        Vector3 moveVelocity = transform.forward * _currentSpeed;
+        Vector3 moveVelocity = transform.forward * turnSpeed;
         moveVelocity.y = _verticalVelocity;
 
         // rb.AddForce(moveVelocity * Time.deltaTime, ForceMode.Acceleration);
@@ -133,17 +138,17 @@ public class PlayerController : MonoBehaviour
     }
     //use states for movement and grinding
 
-    public void CameraRotation()
-    {
-        if (_lookInput.sqrMagnitude >= .01f)
-        {
-            //transform.Rotate(0, _lookInput.x, 0);
-            _cinemachineTargetPitch -= _lookInput.y * lookSensitivity;
-            _cinemachineTargetPitch = Mathf.Clamp(_cinemachineTargetPitch, bottomClamp, topClamp);
-            cameraPivot.localRotation = Quaternion.Euler(_cinemachineTargetPitch, 0f, 0f);
+    // public void CameraRotation()
+    // {
+    //     if (_lookInput.sqrMagnitude >= .01f)
+    //     {
+    //         //transform.Rotate(0, _lookInput.x, 0);
+    //         _cinemachineTargetPitch -= _lookInput.y * lookSensitivity;
+    //         _cinemachineTargetPitch = Mathf.Clamp(_cinemachineTargetPitch, bottomClamp, topClamp);
+    //         cameraPivot.localRotation = Quaternion.Euler(_cinemachineTargetPitch, 0f, 0f);
 
-            mainCamera.transform.localRotation = Quaternion.Euler(_cinemachineTargetPitch, 0f, 0f);
-            transform.Rotate(Vector3.up * (_lookInput.x * lookSensitivity));
-        }
-    }
+    //         mainCamera.transform.localRotation = Quaternion.Euler(_cinemachineTargetPitch, 0f, 0f);
+    //         transform.Rotate(Vector3.up * (_lookInput.x * lookSensitivity));
+    //     }
+    // }
 }
