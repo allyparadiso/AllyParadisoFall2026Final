@@ -47,16 +47,6 @@
                     "priority": 0
                 },
                 {
-                    "name": "Decrease Speed Mode",
-                    "type": "Button",
-                    "id": "597cf04e-44f9-4f6b-b0e4-51f14772d748",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
                     "name": "Interact",
                     "type": "Button",
                     "id": "c567fd83-8661-492d-9b97-b9bf53997224",
@@ -67,17 +57,7 @@
                     "priority": 0
                 },
                 {
-                    "name": "Increase Speed Mode",
-                    "type": "Button",
-                    "id": "4fa856f6-fab4-470e-80a8-7ce7ddcc5433",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "Exit Wheelchair",
+                    "name": "Jump",
                     "type": "Button",
                     "id": "3c40aa74-f2ef-4583-833b-d8aa2bf6d31e",
                     "expectedControlType": "",
@@ -244,34 +224,12 @@
                 },
                 {
                     "name": "",
-                    "id": "53acddad-669a-4557-b33a-0b300db5afa7",
-                    "path": "<Gamepad>/dpad/down",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Gamepad",
-                    "action": "Decrease Speed Mode",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "5c224311-692d-44b6-a66b-01f6e8fb52ca",
-                    "path": "<Keyboard>/z",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "Decrease Speed Mode",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "69628147-d1ca-4f91-b815-27a1837b40fb",
                     "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse",
-                    "action": "Exit Wheelchair",
+                    "action": "Jump",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -282,7 +240,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
-                    "action": "Exit Wheelchair",
+                    "action": "Jump",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -293,7 +251,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "XR",
-                    "action": "Exit Wheelchair",
+                    "action": "Jump",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -316,28 +274,6 @@
                     "processors": "",
                     "groups": "Gamepad",
                     "action": "Interact",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "7a7e5806-c1fe-4bca-8f9d-5099f86920a3",
-                    "path": "<Gamepad>/dpad/up",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
-                    "action": "Increase Speed Mode",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "c0290793-a897-4747-b7e8-8e22ebef13d3",
-                    "path": "<Keyboard>/c",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Keyboard&Mouse",
-                    "action": "Increase Speed Mode",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

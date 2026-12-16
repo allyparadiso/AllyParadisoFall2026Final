@@ -10,7 +10,11 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float turnSpeed = 110f;
     [SerializeField] private float deceleration = 15f;
     private float moveSpeed = 5f;
-    private float gravity = -0.025f;
+    private float jumpForce = 0.25f;
+    private float gravity = -9.8f;
+
+    public enum TrickState { Moving, Grinding }
+    public TrickState currentTrickState;
 
     //rotation
     public Transform cameraTarget;
@@ -46,7 +50,10 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        Movement();
+        if (currentTrickState == TrickState.Moving)
+        {
+            Movement();
+        }
     }
 
     private void LateUpdate()
@@ -62,6 +69,14 @@ public class PlayerController : MonoBehaviour
     public void OnLook(InputAction.CallbackContext context)
     {
         _lookInput = context.ReadValue<Vector2>();
+    }
+
+    public void OnJump(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            _verticalVelocity = Mathf.Sqrt(jumpForce * -2f * gravity);
+        }
     }
 
     private void Movement()
@@ -116,6 +131,7 @@ public class PlayerController : MonoBehaviour
 
         _controller.Move(moveDirection * moveSpeed * Time.deltaTime);
     }
+    //use states for movement and grinding
 
     public void CameraRotation()
     {

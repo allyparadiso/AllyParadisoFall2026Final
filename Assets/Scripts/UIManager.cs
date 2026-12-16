@@ -11,7 +11,7 @@ public class UIManager : MonoBehaviour
     public TextMeshProUGUI trickPopupText;
 
     private float popupDuration = 1.5f;
-    private float totalScore;
+    public float totalScore;
     private Coroutine popupCoroutine;
 
 

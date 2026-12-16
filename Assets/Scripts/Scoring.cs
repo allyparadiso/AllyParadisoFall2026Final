@@ -1,11 +1,11 @@
-using System.Buffers.Text;
-using Unity.Cinemachine;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class Scoring : MonoBehaviour
 {
-    private CharacterController _controller;
+    public CharacterController _controller;
+    public PlayerController player;
     private UIManager uiManager;
     private bool isGrinding;
     private bool isFlipping;
@@ -20,11 +20,23 @@ public class Scoring : MonoBehaviour
     private float baseGrindScore = 100;
     private float baseAirScore = 50;
     private float baseFlipScore = 150;
-    private float currentGrindPoints = 0f;
+    public float currentGrindPoints = 0f;
     private enum FlipState { None, Beginning, Flip, Land }
     private enum GrindState { None, Beginning, Grind, End }
     private FlipState currentFlipState = FlipState.None;
     private GrindState currentGrindState = GrindState.None;
+
+    public Transform rail;
+    public Vector3 pointA;
+    public Vector3 pointB;
+
+    private float railLength;
+    public float grindProgress;
+    public float grindSpeed = 2f;
+    public float grindCooldown = 10f;
+    private float nextGrindTime = 0f;
+
+    public List<Transform> railWaypoints = new List<Transform>();
 
     void Start()
     {
@@ -52,10 +64,73 @@ public class Scoring : MonoBehaviour
         {
             isGrounded = false;
         }
+
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (isGrinding || Time.time < nextGrindTime) return;
+
+        if (other.gameObject.CompareTag("Rail"))
+        {
+            SetGrindState(GrindState.Beginning);
+            rail = other.transform;
+
+            railWaypoints.Clear();
+
+            foreach (Transform child in rail)
+            {
+                railWaypoints.Add(child);
+            }
+
+            if (railWaypoints.Count >= 2)
+            {
+                Vector3 wp0 = railWaypoints[0].position;
+                Vector3 wp1 = railWaypoints[1].position;
+
+                Vector3 railDir = (wp1 - wp0).normalized;
+
+                float alignment = Vector3.Dot(transform.forward, railDir);
+
+                if (alignment >= 0)
+                {
+                    pointA = wp0;
+                    pointB = wp1;
+                }
+                else
+                {
+                    pointA = wp1;
+                    pointB = wp0;
+                }
+
+                Debug.Log($"{pointA}, {pointB}");
+
+                railLength = Vector3.Distance(pointA, pointB);
+                grindProgress = 0f;
+
+                Vector3 startToEnd = pointB - pointA;
+                railLength = startToEnd.magnitude;
+
+                Vector3 startToPlayer = transform.position - pointA;
+                float distanceAlongRail = Vector3.Dot(startToPlayer, startToEnd.normalized);
+
+                ToggleMovement(false);
+                distanceAlongRail = Mathf.Clamp(distanceAlongRail, 0f, railLength);
+
+                grindProgress = distanceAlongRail / railLength;
+                transform.position = Vector3.Lerp(pointA, pointB, grindProgress);
+            }
+            else
+            {
+                Debug.LogWarning("rail needs at least 2 waypoints");
+            }
+            nextGrindTime = Time.time + grindCooldown;
+        }
     }
 
     void Update()
     {
+        if (!isGrinding) return;
         bool isGrounded = _controller.isGrounded;
 
         if (wasGrounded && !isGrounded && !isGrinding)
@@ -63,9 +138,24 @@ public class Scoring : MonoBehaviour
             SetFlipState(FlipState.Beginning);
         }
 
-        switch (currentFlipState)
+        if (grindProgress >= 1)
+        {
+            ToggleMovement(true);
+            SetGrindState(GrindState.End);
+        }
+
+        if (currentGrindState == GrindState.None)
+        {
+            player.currentTrickState = PlayerController.TrickState.Moving;
+        }
+    }
+
+    private void SetFlipState(FlipState nextState)
+    {
+        switch (nextState)
         {
             case FlipState.Beginning:
+                Debug.Log("Started flip");
                 airTime += Time.deltaTime;
                 TrackRotationChange();
 
@@ -77,7 +167,14 @@ public class Scoring : MonoBehaviour
                 {
                     SetFlipState(FlipState.Land);
                 }
+                isFlipping = false;
+                flipDegrees = 0f;
+                spinDegrees = 0f;
+                airTime = 0f;
+                lastForward = transform.forward;
+                lastUp = transform.up;
                 break;
+
             case FlipState.Flip:
                 airTime += Time.deltaTime;
                 TrackRotationChange();
@@ -86,37 +183,11 @@ public class Scoring : MonoBehaviour
                 {
                     SetFlipState(FlipState.Land);
                 }
-                break;
-            case FlipState.Land:
-                currentFlipState = FlipState.None;
-                break;
-        }
-
-        switch (currentGrindState)
-        {
-            case GrindState.Grind:
-                //lerp
-                currentGrindState = GrindState.End;
-                break;
-        }
-    }
-
-    private void SetFlipState(FlipState nextState)
-    {
-        switch (nextState)
-        {
-            case FlipState.Beginning:
-                isFlipping = false;
-                flipDegrees = 0f;
-                spinDegrees = 0f;
-                airTime = 0f;
-                lastForward = transform.forward;
-                lastUp = transform.up;
-                break;
-            case FlipState.Flip:
                 isFlipping = true;
                 break;
+
             case FlipState.Land:
+                Debug.Log("Ended flip");
                 AirScore();
                 if (isFlipping)
                 {
@@ -126,6 +197,7 @@ public class Scoring : MonoBehaviour
                 flipDegrees = 0f;
                 spinDegrees = 0f;
                 airTime = 0f;
+                currentFlipState = FlipState.None;
                 break;
         }
     }
@@ -137,7 +209,9 @@ public class Scoring : MonoBehaviour
         switch (nextState)
         {
             case GrindState.Beginning:
+                Debug.Log("Start grind");
                 isGrinding = true;
+                GrindScore();
                 if (currentFlipState == FlipState.Flip || currentFlipState == FlipState.Beginning)
                 {
                     SetFlipState(FlipState.Land);
@@ -146,12 +220,23 @@ public class Scoring : MonoBehaviour
                 break;
 
             case GrindState.Grind:
+                grindProgress += (grindSpeed / railLength) * Time.deltaTime;
+
+                transform.position = Vector3.Lerp(pointA, pointB, grindProgress);
+                if (grindProgress >= 1)
+                {
+                    currentGrindState = GrindState.End;
+                }
+
+                currentGrindPoints = 100f;
                 isGrinding = true;
                 break;
 
             case GrindState.End:
+                Debug.Log("Ended grind");
                 isGrinding = false;
                 uiManager.AddScore(currentGrindPoints, "Grind");
+                railWaypoints.Clear();
                 uiManager.ClearLiveTrick();
                 currentGrindPoints = 0f;
                 currentGrindState = GrindState.None;
@@ -178,6 +263,14 @@ public class Scoring : MonoBehaviour
         if (flatFwd.sqrMagnitude > 0.001f && lastFlatFwd.sqrMagnitude > 0.001f)
         {
             spinDegrees += Vector3.SignedAngle(lastFlatFwd, flatFwd, Vector3.up);
+        }
+    }
+
+    private void ToggleMovement(bool enable)
+    {
+        if (_controller != null)
+        {
+            _controller.enabled = enable;
         }
     }
 
@@ -247,3 +340,10 @@ public class Scoring : MonoBehaviour
 // get forward of rail and player, get dot product 
 // grinding states: beginning, grind, end
 // can slide player along rail using lerp
+
+/*
+for lerp grinding, need to:
+- transform of children objects within the rail
+- if going from A to B, increase T positively, negatively if B to A
+
+*/

@@ -1,53 +1,58 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
+    private UIManager uiManager;
     public CharacterController _controller;
-    private float scoringAmount = 300;
-    private float airTime = 0;
-    public float totalScore;
-    public float currentScore;
+    public Scoring scoring;
+    public GameObject scoringPanel;
+    public GameObject winPanel;
 
     void Awake()
     {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
-
-        _controller = GetComponent<CharacterController>();
     }
     void Start()
     {
-        totalScore = 0;
+        scoring = GetComponent<Scoring>();
+        scoringPanel.SetActive(true);
+        winPanel.SetActive(false);
+        uiManager = UIManager.Instance;
+        _controller = GetComponent<CharacterController>();
     }
 
-    public void StartScoring()
+    void Update()
     {
-        StartCoroutine(Timer());
-    }
-
-    public void EndScoring()
-    {
-        StopAllCoroutines();
-    }
-
-    public void AddToTotalScore(float score)
-    {
-        totalScore += score;
-    }
-
-    private IEnumerator Timer()
-    {
-        if (_controller.isGrounded == false)
+        if (scoring.currentGrindPoints >= 500)
         {
-            airTime += Time.deltaTime;
+            Win();
         }
-        if (_controller.isGrounded) 
-        {
-            currentScore = airTime * scoringAmount;
-            AddToTotalScore(currentScore);
-            yield return null;
-        }
+    }
+
+    public void Win()
+    {
+        _controller.enabled = false;
+        scoringPanel.SetActive(false);
+        winPanel.SetActive(true);
+        //win game
+    }
+
+    public void Restart()
+    {
+        uiManager.totalScore = 0;
+        _controller.enabled = true;
+        winPanel.SetActive(false);
+        scoringPanel.SetActive(true);
+        SceneManager.LoadScene("0");
+    }
+
+    public void ContinuePlaying()
+    {
+        winPanel.SetActive(false);
+        scoringPanel.SetActive(true);
     }
 }

@@ -87,10 +87,18 @@ MonoBehaviour:
     m_ActionId: 9f835f95-1616-418e-a2ea-64652cbf987e
     m_ActionName: 'Wheelchair/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
   - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 1351981b-6607-4748-af35-21863e443349
+    m_ActionName: 'Wheelchair/Look[/Mouse/delta]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: c567fd83-8661-492d-9b97-b9bf53997224
+    m_ActionName: 'Wheelchair/Interact[/Keyboard/e]'
+  - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1415625612149341031}
         m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
-        m_MethodName: OnLook
+        m_MethodName: OnJump
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -100,22 +108,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-    m_ActionId: 1351981b-6607-4748-af35-21863e443349
-    m_ActionName: 'Wheelchair/Look[/Mouse/delta]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 597cf04e-44f9-4f6b-b0e4-51f14772d748
-    m_ActionName: 'Wheelchair/Decrease Speed Mode[/Keyboard/z]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: c567fd83-8661-492d-9b97-b9bf53997224
-    m_ActionName: 'Wheelchair/Interact[/Keyboard/e]'
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 4fa856f6-fab4-470e-80a8-7ce7ddcc5433
-    m_ActionName: 'Wheelchair/Increase Speed Mode[/Keyboard/c]'
-  - m_PersistentCalls:
-      m_Calls: []
     m_ActionId: 3c40aa74-f2ef-4583-833b-d8aa2bf6d31e
     m_ActionName: 'Wheelchair/Exit Wheelchair[/Keyboard/space]'
   - m_PersistentCalls:
@@ -201,8 +193,8 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 1.51
-  m_Radius: 0.51
+  m_Height: 1.58
+  m_Radius: 0.27
   m_SlopeLimit: 85
   m_StepOffset: 0.3
   m_SkinWidth: 0.08
@@ -220,8 +212,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df4dc07fd1fa84ef6812c421d83cec4c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scoring
-  isGrounded: 0
+  _controller: {fileID: 3697022582245040506}
+  isGrounded: 1
   wasGrounded: 0
+  rail: {fileID: 0}
+  pointA: {x: 0, y: 0, z: 0}
+  pointB: {x: 0, y: 0, z: 0}
+  grindProgress: 0
+  grindSpeed: 0.5
+  grindCooldown: 2
+  railWaypoints: []
 --- !u!1 &2045203125795177503
 GameObject:
   m_ObjectHideFlags: 0

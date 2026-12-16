@@ -133,16 +133,6 @@ public partial class @WheelchairInputActions: IInputActionCollection2, IDisposab
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""Decrease Speed Mode"",
-                    ""type"": ""Button"",
-                    ""id"": ""597cf04e-44f9-4f6b-b0e4-51f14772d748"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
                     ""name"": ""Interact"",
                     ""type"": ""Button"",
                     ""id"": ""c567fd83-8661-492d-9b97-b9bf53997224"",
@@ -153,17 +143,7 @@ public partial class @WheelchairInputActions: IInputActionCollection2, IDisposab
                     ""priority"": 0
                 },
                 {
-                    ""name"": ""Increase Speed Mode"",
-                    ""type"": ""Button"",
-                    ""id"": ""4fa856f6-fab4-470e-80a8-7ce7ddcc5433"",
-                    ""expectedControlType"": """",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false,
-                    ""priority"": 0
-                },
-                {
-                    ""name"": ""Exit Wheelchair"",
+                    ""name"": ""Jump"",
                     ""type"": ""Button"",
                     ""id"": ""3c40aa74-f2ef-4583-833b-d8aa2bf6d31e"",
                     ""expectedControlType"": """",
@@ -330,34 +310,12 @@ public partial class @WheelchairInputActions: IInputActionCollection2, IDisposab
                 },
                 {
                     ""name"": """",
-                    ""id"": ""53acddad-669a-4557-b33a-0b300db5afa7"",
-                    ""path"": ""<Gamepad>/dpad/down"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Gamepad"",
-                    ""action"": ""Decrease Speed Mode"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""5c224311-692d-44b6-a66b-01f6e8fb52ca"",
-                    ""path"": ""<Keyboard>/z"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""Keyboard&Mouse"",
-                    ""action"": ""Decrease Speed Mode"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
                     ""id"": ""69628147-d1ca-4f91-b815-27a1837b40fb"",
                     ""path"": ""<Keyboard>/space"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Keyboard&Mouse"",
-                    ""action"": ""Exit Wheelchair"",
+                    ""action"": ""Jump"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -368,7 +326,7 @@ public partial class @WheelchairInputActions: IInputActionCollection2, IDisposab
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
-                    ""action"": ""Exit Wheelchair"",
+                    ""action"": ""Jump"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -379,7 +337,7 @@ public partial class @WheelchairInputActions: IInputActionCollection2, IDisposab
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""XR"",
-                    ""action"": ""Exit Wheelchair"",
+                    ""action"": ""Jump"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -402,28 +360,6 @@ public partial class @WheelchairInputActions: IInputActionCollection2, IDisposab
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
                     ""action"": ""Interact"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""7a7e5806-c1fe-4bca-8f9d-5099f86920a3"",
-                    ""path"": ""<Gamepad>/dpad/up"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""Gamepad"",
-                    ""action"": ""Increase Speed Mode"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""c0290793-a897-4747-b7e8-8e22ebef13d3"",
-                    ""path"": ""<Keyboard>/c"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": ""Keyboard&Mouse"",
-                    ""action"": ""Increase Speed Mode"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -1168,10 +1104,8 @@ public partial class @WheelchairInputActions: IInputActionCollection2, IDisposab
         m_Wheelchair_Steering = m_Wheelchair.FindAction("Steering", throwIfNotFound: true);
         m_Wheelchair_Move = m_Wheelchair.FindAction("Move", throwIfNotFound: true);
         m_Wheelchair_Look = m_Wheelchair.FindAction("Look", throwIfNotFound: true);
-        m_Wheelchair_DecreaseSpeedMode = m_Wheelchair.FindAction("Decrease Speed Mode", throwIfNotFound: true);
         m_Wheelchair_Interact = m_Wheelchair.FindAction("Interact", throwIfNotFound: true);
-        m_Wheelchair_IncreaseSpeedMode = m_Wheelchair.FindAction("Increase Speed Mode", throwIfNotFound: true);
-        m_Wheelchair_ExitWheelchair = m_Wheelchair.FindAction("Exit Wheelchair", throwIfNotFound: true);
+        m_Wheelchair_Jump = m_Wheelchair.FindAction("Jump", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1269,10 +1203,8 @@ public partial class @WheelchairInputActions: IInputActionCollection2, IDisposab
     private readonly InputAction m_Wheelchair_Steering;
     private readonly InputAction m_Wheelchair_Move;
     private readonly InputAction m_Wheelchair_Look;
-    private readonly InputAction m_Wheelchair_DecreaseSpeedMode;
     private readonly InputAction m_Wheelchair_Interact;
-    private readonly InputAction m_Wheelchair_IncreaseSpeedMode;
-    private readonly InputAction m_Wheelchair_ExitWheelchair;
+    private readonly InputAction m_Wheelchair_Jump;
     /// <summary>
     /// Provides access to input actions defined in input action map "Wheelchair".
     /// </summary>
@@ -1301,21 +1233,13 @@ public partial class @WheelchairInputActions: IInputActionCollection2, IDisposab
         /// </summary>
         public InputAction @Look => m_Wrapper.m_Wheelchair_Look;
         /// <summary>
-        /// Provides access to the underlying input action "Wheelchair/DecreaseSpeedMode".
-        /// </summary>
-        public InputAction @DecreaseSpeedMode => m_Wrapper.m_Wheelchair_DecreaseSpeedMode;
-        /// <summary>
         /// Provides access to the underlying input action "Wheelchair/Interact".
         /// </summary>
         public InputAction @Interact => m_Wrapper.m_Wheelchair_Interact;
         /// <summary>
-        /// Provides access to the underlying input action "Wheelchair/IncreaseSpeedMode".
+        /// Provides access to the underlying input action "Wheelchair/Jump".
         /// </summary>
-        public InputAction @IncreaseSpeedMode => m_Wrapper.m_Wheelchair_IncreaseSpeedMode;
-        /// <summary>
-        /// Provides access to the underlying input action "Wheelchair/ExitWheelchair".
-        /// </summary>
-        public InputAction @ExitWheelchair => m_Wrapper.m_Wheelchair_ExitWheelchair;
+        public InputAction @Jump => m_Wrapper.m_Wheelchair_Jump;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1354,18 +1278,12 @@ public partial class @WheelchairInputActions: IInputActionCollection2, IDisposab
             @Look.started += instance.OnLook;
             @Look.performed += instance.OnLook;
             @Look.canceled += instance.OnLook;
-            @DecreaseSpeedMode.started += instance.OnDecreaseSpeedMode;
-            @DecreaseSpeedMode.performed += instance.OnDecreaseSpeedMode;
-            @DecreaseSpeedMode.canceled += instance.OnDecreaseSpeedMode;
             @Interact.started += instance.OnInteract;
             @Interact.performed += instance.OnInteract;
             @Interact.canceled += instance.OnInteract;
-            @IncreaseSpeedMode.started += instance.OnIncreaseSpeedMode;
-            @IncreaseSpeedMode.performed += instance.OnIncreaseSpeedMode;
-            @IncreaseSpeedMode.canceled += instance.OnIncreaseSpeedMode;
-            @ExitWheelchair.started += instance.OnExitWheelchair;
-            @ExitWheelchair.performed += instance.OnExitWheelchair;
-            @ExitWheelchair.canceled += instance.OnExitWheelchair;
+            @Jump.started += instance.OnJump;
+            @Jump.performed += instance.OnJump;
+            @Jump.canceled += instance.OnJump;
         }
 
         /// <summary>
@@ -1389,18 +1307,12 @@ public partial class @WheelchairInputActions: IInputActionCollection2, IDisposab
             @Look.started -= instance.OnLook;
             @Look.performed -= instance.OnLook;
             @Look.canceled -= instance.OnLook;
-            @DecreaseSpeedMode.started -= instance.OnDecreaseSpeedMode;
-            @DecreaseSpeedMode.performed -= instance.OnDecreaseSpeedMode;
-            @DecreaseSpeedMode.canceled -= instance.OnDecreaseSpeedMode;
             @Interact.started -= instance.OnInteract;
             @Interact.performed -= instance.OnInteract;
             @Interact.canceled -= instance.OnInteract;
-            @IncreaseSpeedMode.started -= instance.OnIncreaseSpeedMode;
-            @IncreaseSpeedMode.performed -= instance.OnIncreaseSpeedMode;
-            @IncreaseSpeedMode.canceled -= instance.OnIncreaseSpeedMode;
-            @ExitWheelchair.started -= instance.OnExitWheelchair;
-            @ExitWheelchair.performed -= instance.OnExitWheelchair;
-            @ExitWheelchair.canceled -= instance.OnExitWheelchair;
+            @Jump.started -= instance.OnJump;
+            @Jump.performed -= instance.OnJump;
+            @Jump.canceled -= instance.OnJump;
         }
 
         /// <summary>
@@ -1730,13 +1642,6 @@ public partial class @WheelchairInputActions: IInputActionCollection2, IDisposab
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnLook(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Decrease Speed Mode" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnDecreaseSpeedMode(InputAction.CallbackContext context);
-        /// <summary>
         /// Method invoked when associated input action "Interact" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
@@ -1744,19 +1649,12 @@ public partial class @WheelchairInputActions: IInputActionCollection2, IDisposab
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnInteract(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Increase Speed Mode" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "Jump" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnIncreaseSpeedMode(InputAction.CallbackContext context);
-        /// <summary>
-        /// Method invoked when associated input action "Exit Wheelchair" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
-        /// </summary>
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
-        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnExitWheelchair(InputAction.CallbackContext context);
+        void OnJump(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.
