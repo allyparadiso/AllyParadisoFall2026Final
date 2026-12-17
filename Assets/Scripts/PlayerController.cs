@@ -3,7 +3,6 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    //movement
     [SerializeField] private float acceleration = 12f;
     [SerializeField] private float maxSpeed = 16f;
     [SerializeField] private float rollingFriction = 2.5f;
@@ -12,38 +11,36 @@ public class PlayerController : MonoBehaviour
     private float moveSpeed = 5f;
     private float jumpForce = 0.25f;
     private float gravity = -9.8f;
+    public GameManager gameManager;
 
     public enum TrickState { Moving, Grinding }
     public TrickState currentTrickState;
 
-    //rotation
     public Transform cameraTarget;
     public Camera mainCamera;
     public Transform cameraPivot;
-    // private float lookSensitivity = 0.1f;
-    // private float topClamp = 85f;
-    // private float bottomClamp = -85f;
-
-    //inputs
     private CharacterController _controller;
-    //private Rigidbody rb;
     private Vector2 _moveInput;
-    // private Vector2 _lookInput;
 
     private float _currentSpeed;
-    // private float _cinemachineTargetPitch;
     private float _verticalVelocity;
     private bool isGrounded;
 
+    [SerializeField] private AudioClip movementClip;
+    [SerializeField] private AudioClip grindingClip;
+    private AudioSource audioSource;
+
+    public Juice juice;
+
     private void Awake()
     {
-        //rb = GetComponent<Rigidbody>();
         _controller = GetComponent<CharacterController>();
+        audioSource = GetComponent<AudioSource>();
+        audioSource.playOnAwake = false;
     }
 
     private void Start()
     {
-        //isGrounded = true;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         currentTrickState = TrickState.Moving;
@@ -51,15 +48,41 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (currentTrickState == TrickState.Moving)
+        if (gameManager.won == true)
+        {
+            StopLoop();
+        }
+        if (currentTrickState == TrickState.Moving && gameManager.won == false)
         {
             Movement();
+            PlayLoop(movementClip);
+            juice.StopGrindSpark();
+        }
+        else if (currentTrickState == TrickState.Grinding && gameManager.won == false)
+        {
+            juice.ActivateGrindSpark();
+            PlayLoop(grindingClip);
         }
     }
 
-    private void LateUpdate()
+    private void PlayLoop(AudioClip clip)
     {
-        // CameraRotation();
+        if (audioSource.clip == clip && audioSource.isPlaying)
+        {
+            return;
+        }
+
+        audioSource.clip = clip;
+        audioSource.loop = true;
+        audioSource.Play();
+    }
+
+    private void StopLoop()
+    {
+        if (!audioSource.isPlaying && audioSource.clip == null) return;
+        audioSource.Stop();
+        audioSource.loop = false;
+        audioSource.clip = null;
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -71,11 +94,6 @@ public class PlayerController : MonoBehaviour
         
     }
 
-    // public void OnLook(InputAction.CallbackContext context)
-    // {
-    //     _lookInput = context.ReadValue<Vector2>();
-    // }
-
     public void OnJump(InputAction.CallbackContext context)
     {
         if (context.performed && _controller.isGrounded)
@@ -86,13 +104,14 @@ public class PlayerController : MonoBehaviour
 
     private void Movement()
     {
+        
         if (isGrounded && _verticalVelocity < 0)
         {
             _verticalVelocity = -2;
         }
         _verticalVelocity += gravity * Time.deltaTime;
 
-        if (isGrounded) //new stuff
+        if (isGrounded)
         {
             if (_moveInput.y > 0.05f)
             {
@@ -123,32 +142,13 @@ public class PlayerController : MonoBehaviour
         Vector3 moveVelocity = transform.forward * turnSpeed;
         moveVelocity.y = _verticalVelocity;
 
-        // rb.AddForce(moveVelocity * Time.deltaTime, ForceMode.Acceleration);
-
         Vector3 forwardVector = mainCamera.transform.forward;
-        //forwardVector.y = 0;
 
         Vector3 rightVector = mainCamera.transform.right;
-        //rightVector.y = 0;
         Vector3 moveDirection = forwardVector * _moveInput.y + rightVector * _moveInput.x;
 
         moveDirection.y = _verticalVelocity;
 
         _controller.Move(moveDirection * moveSpeed * Time.deltaTime);
     }
-    //use states for movement and grinding
-
-    // public void CameraRotation()
-    // {
-    //     if (_lookInput.sqrMagnitude >= .01f)
-    //     {
-    //         //transform.Rotate(0, _lookInput.x, 0);
-    //         _cinemachineTargetPitch -= _lookInput.y * lookSensitivity;
-    //         _cinemachineTargetPitch = Mathf.Clamp(_cinemachineTargetPitch, bottomClamp, topClamp);
-    //         cameraPivot.localRotation = Quaternion.Euler(_cinemachineTargetPitch, 0f, 0f);
-
-    //         mainCamera.transform.localRotation = Quaternion.Euler(_cinemachineTargetPitch, 0f, 0f);
-    //         transform.Rotate(Vector3.up * (_lookInput.x * lookSensitivity));
-    //     }
-    // }
 }
